@@ -3,6 +3,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { usePlayer } from '@/contexts/PlayerContext'
 import { useAuth } from '@/contexts/AuthContext'
+import { tts } from '@/lib/tts'
 import { cn } from '@/lib/utils'
 import { getCategoryConfig } from '@/lib/constants'
 import type { NewsArticle } from '@/types'
@@ -42,7 +43,6 @@ export default function Player() {
           if (!isReadMode && !player.isPlaying) {
             player.startBriefing(articles, session.id)
             if (preferences?.voice_gender) {
-              const { tts } = await import('@/lib/tts')
               tts.setVoice(preferences.voice_gender)
               tts.setRate(preferences.playback_speed ?? 1.0)
             }

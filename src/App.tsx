@@ -4,6 +4,7 @@ import { PlayerProvider } from '@/contexts/PlayerContext'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import DashboardLayout from '@/components/DashboardLayout'
 import PlayerControls from '@/components/PlayerControls'
+import NewsAgentPopup from '@/components/NewsAgentPopup'
 
 import Login from '@/pages/auth/Login'
 import Signup from '@/pages/auth/Signup'
@@ -48,6 +49,9 @@ export default function App() {
 
           {/* Persistent player bar */}
           <PlayerControls />
+
+          {/* Daily scheduled news agent popup */}
+          <NewsAgentPopup />
         </PlayerProvider>
       </AuthProvider>
     </BrowserRouter>
